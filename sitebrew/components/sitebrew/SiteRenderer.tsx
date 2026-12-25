@@ -7,6 +7,7 @@ import WidgetBoundary from './WidgetBoundary'
 import type siteModel from '@/lib/site-model.json'
 import CustomModule from './custom-registry'
 import HeroCommand from '@/components/optbrew/HeroCommand' // optbrew-overrides
+import HeroTerminal from '@/components/optbrew/HeroTerminal' // optbrew-overrides
 
 
 type Document = (typeof siteModel)[number]
@@ -38,8 +39,9 @@ export default function SiteRenderer({ document, basePath }: { document: Documen
         return <div key={key} className="ob-hero-body"><HeroCommand command={command} />{createElement(node.tag, { ...node.attributes }, ...node.children.map(render))}</div>
       }
     }
-    if ((section === 'hero' || section === 'report') && node.tag === 'img') {
-      return <picture key={key}><source media="(max-width: 640px)" srcSet={basePath + '/media/optbrew/fix1-narrow.webp'} />{createElement('img', { ...node.attributes })}</picture>
+    if (section === 'hero' && node.tag === 'img') return <HeroTerminal key={key} />
+    if (section === 'report' && node.tag === 'img') {
+      return <picture key={key}><source media="(max-width: 640px)" srcSet={basePath + '/media/optbrew/report-fix1-tall.webp'} />{createElement('img', { ...node.attributes })}</picture>
     }
     // optbrew-overrides:end
     const props = { ...node.attributes, key }

@@ -91,10 +91,10 @@
             "id": "report-top",
             "slotType": "real-required",
             "source": "user-file",
-            "path": "sitebrew-media/0115ca43eee79691cc19999cb9b532652f08ec8d4811630ddf2d76c5188a9e9b.webp",
+            "path": "sitebrew-media/47ff91d247e548bb2c5c654be9b36af5daa2493a9b052ad2c94b2aeb5ae7b3c6.webp",
             "previewOnly": false,
             "mimeType": "image/webp",
-            "alt": "youthdc.com 점검 보고서의 첫 번째 고칠 문제(중요): 최신성·정확성. 시기에 민감한 주장을 갱신하고 확인된 사실과 대조하세요."
+            "alt": "youthdc.com 점검 보고서의 문제 1(급함) 주장 근거: 주요 주장에 구체적인 근거를 제공하세요. 영향 페이지 1쪽(/notices/archive/2026)과 검증 명령이 보입니다."
           }
         ]
       },
@@ -114,19 +114,19 @@
             {
               "value": "99.3/100",
               "label": "기술 점수",
-              "note": "기술 기준 충족"
+              "note": "먼저 볼 3개를 고치면 100점"
             },
             {
               "value": "1개",
               "label": "[급함] 손님이 바로 겪는 문제",
-              "note": "시기가 지난 내용이 남은 공지 1쪽. 보고서 화면에는 「문제 1 · 중요」로 나옵니다."
+              "note": "주요 주장에 구체적인 근거가 없는 공지 1쪽. 보고서 화면에는 「문제 1 · 급함」으로 나옵니다."
             },
             {
               "value": "3개",
               "label": "[보통] 시간 날 때 고칠 문제"
             },
             {
-              "value": "2분 5초",
+              "value": "2분 3초",
               "label": "걸린 시간",
               "note": "AI 내용 검토 1분 36초 포함"
             }
@@ -146,7 +146,7 @@
           "items": [
             {
               "title": "사람이 읽고 판단할 내용까지 봅니다",
-              "body": "지난 공지에 남은 날짜, 손님 질문에 답이 있는지 같은 내용은 이미 쓰고 있는 Claude Code·Codex로 검토합니다. 이 검사에서는 시기가 지난 내용이 남은 공지 1쪽을 「중요」로 찾았습니다.",
+              "body": "지난 공지에 남은 날짜, 근거 없는 주장, 손님 질문에 답이 있는지 같은 내용은 이미 쓰고 있는 Claude Code·Codex로 검토합니다. 이 검사에서는 주요 주장에 구체적인 근거가 없는 공지 1쪽을 「급함」으로 찾았습니다.",
               "meta": "1.3.0 기능"
             },
             {
@@ -172,10 +172,10 @@
             "id": "report-fixes",
             "slotType": "real-required",
             "source": "user-file",
-            "path": "sitebrew-media/39b669fee8748b619ad070a75defb3d77c7f3bd06695f013762573040e0bacb0.webp",
-            "alt": "보고서의 고칠 문제 목록. 1번 최신성·정확성(중요), 2번 글 작성·수정일(개선)과 각각의 확인 명령이 보입니다.",
+            "path": "sitebrew-media/47ff91d247e548bb2c5c654be9b36af5daa2493a9b052ad2c94b2aeb5ae7b3c6.webp",
             "previewOnly": false,
-            "mimeType": "image/webp"
+            "mimeType": "image/webp",
+            "alt": "youthdc.com 점검 보고서의 문제 1(급함) 주장 근거: 주요 주장에 구체적인 근거를 제공하세요. 영향 페이지 1쪽(/notices/archive/2026)과 고친 뒤 확인하는 검증 명령이 보입니다."
           }
         ]
       },

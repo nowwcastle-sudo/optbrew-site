@@ -45,10 +45,11 @@ writeFileSync(cssPath, css)
 // 2) HeroCommand 컴포넌트
 mkdirSync(join(root, 'components/optbrew'), { recursive: true })
 copyFileSync(join(here, 'HeroCommand.tsx'), join(root, 'components/optbrew/HeroCommand.tsx'))
+copyFileSync(join(here, 'HeroTerminal.tsx'), join(root, 'components/optbrew/HeroTerminal.tsx'))
 
 // 3) 휴대폰용 보고서 사진(한 항목만 자른 것)
 mkdirSync(join(root, 'public/media/optbrew'), { recursive: true })
-copyFileSync(join(here, 'media/fix1-narrow.webp'), join(root, 'public/media/optbrew/fix1-narrow.webp'))
+copyFileSync(join(here, 'media/report-fix1-tall.webp'), join(root, 'public/media/optbrew/report-fix1-tall.webp'))
 
 // 4) SiteRenderer
 const rPath = join(root, 'components/sitebrew/SiteRenderer.tsx')
@@ -59,7 +60,7 @@ if (!r.includes(MARK)) {
   const stringAnchor = "    if (typeof node === 'string') return node"
   const renderAnchor = "    const props = { ...node.attributes, key }"
   for (const a of [importAnchor, stringAnchor, renderAnchor]) if (!r.includes(a)) fail('고칠 자리를 못 찾음: ' + a)
-  r = r.replace(importAnchor, `${importAnchor}\nimport HeroCommand from '@/components/optbrew/HeroCommand' ${MARK}`)
+  r = r.replace(importAnchor, `${importAnchor}\nimport HeroCommand from '@/components/optbrew/HeroCommand' ${MARK}\nimport HeroTerminal from '@/components/optbrew/HeroTerminal' ${MARK}`)
   r = r.replace(stringAnchor, [
     `    ${MARK}: 명령과 옵션(--ai claude 같은)이 줄 끝에서 갈라지지 않게 묶는다`,
     "    if (typeof node === 'string') {",
@@ -82,8 +83,9 @@ if (!r.includes(MARK)) {
     "        return <div key={key} className=\"ob-hero-body\"><HeroCommand command={command} />{createElement(node.tag, { ...node.attributes }, ...node.children.map(render))}</div>",
     "      }",
     "    }",
-    "    if ((section === 'hero' || section === 'report') && node.tag === 'img') {",
-    "      return <picture key={key}><source media=\"(max-width: 640px)\" srcSet={basePath + '/media/optbrew/fix1-narrow.webp'} />{createElement('img', { ...node.attributes })}</picture>",
+    "    if (section === 'hero' && node.tag === 'img') return <HeroTerminal key={key} />",
+    "    if (section === 'report' && node.tag === 'img') {",
+    "      return <picture key={key}><source media=\"(max-width: 640px)\" srcSet={basePath + '/media/optbrew/report-fix1-tall.webp'} />{createElement('img', { ...node.attributes })}</picture>",
     "    }",
     `    ${MARK}:end`,
     renderAnchor,

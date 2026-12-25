@@ -45,3 +45,23 @@
 @media (max-width: 640px) {
   .sb-section[data-sb-section="report"] .sb-media-frame, .sb-hero .sb-visual-panel .sb-media-frame { padding: .5rem; }
 }
+/* 첫 화면 오른쪽: 실제 터미널 출력 */
+.sb-hero[data-sb-topology="hero/twin-panels"] .sb-visual-panel:has(.ob-term) { padding: clamp(.75rem, 1.8vw, 1.5rem); align-content: stretch; }
+.sb-hero .sb-media-frame:has(.ob-term) { padding: 0; height: 100%; background: none; border: 0; box-shadow: none; }
+.ob-term { margin: 0; height: 100%; display: flex; flex-direction: column; background: #0f1115; color: #e8e6e1; border: 2px solid #0f1115; box-shadow: 6px 6px 0 var(--sb-color-accent, #b00000); }
+.ob-term-bar { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; background: #23262d; font: 600 .8rem/1 var(--sb-font-mono); color: #b9bcc4; }
+.ob-term-bar span { width: .7rem; height: .7rem; border-radius: 50%; background: #5b5f69; }
+.ob-term-bar b { margin-left: .5rem; font-weight: 600; }
+.ob-term-body { flex: 1; margin: 0; padding: 1rem 1.1rem; font: 400 .9375rem/1.62 var(--sb-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; }
+.ob-term-line { display: block; }
+.ob-term-cmd { color: #9fe0a8; }
+.ob-term-note { color: #8a8f99; }
+.ob-term-p1 { color: #ffd08a; font-weight: 700; margin-top: .35rem; }
+.ob-term-p2 { color: #e8e6e1; margin-top: .35rem; }
+.ob-term-score { color: #fff; background: #3a1a1a; border-left: 4px solid #ff6b6b; padding: .4rem .6rem; margin: .6rem 0 .35rem; font-weight: 700; }
+.ob-term-cap { padding: .7rem 1.1rem .9rem; font: 400 .875rem/1.55 var(--sb-font-body, inherit); color: #b9bcc4; border-top: 1px solid #2c3038; }
+@media (max-width: 640px) {
+  .ob-term-body { font-size: .875rem; padding: .85rem .8rem; }
+  .ob-term-cap { padding-inline: .8rem; }
+}
+@media (min-width: 1100px) { .ob-term-body { font-size: 1rem; line-height: 1.7; padding: 1.25rem 1.3rem; } .ob-term-cap { font-size: .9375rem; } }
