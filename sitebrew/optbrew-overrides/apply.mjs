@@ -49,7 +49,7 @@ copyFileSync(join(here, 'HeroTerminal.tsx'), join(root, 'components/optbrew/Hero
 
 // 3) 휴대폰용 보고서 사진(한 항목만 자른 것)
 mkdirSync(join(root, 'public/media/optbrew'), { recursive: true })
-copyFileSync(join(here, 'media/report-fix1-tall.webp'), join(root, 'public/media/optbrew/report-fix1-tall.webp'))
+copyFileSync(join(here, 'media/report-fix-tall.webp'), join(root, 'public/media/optbrew/report-fix-tall.webp'))
 
 // 4) SiteRenderer
 const rPath = join(root, 'components/sitebrew/SiteRenderer.tsx')
@@ -85,7 +85,7 @@ if (!r.includes(MARK)) {
     "    }",
     "    if (section === 'hero' && node.tag === 'img') return <HeroTerminal key={key} />",
     "    if (section === 'report' && node.tag === 'img') {",
-    "      return <picture key={key}><source media=\"(max-width: 640px)\" srcSet={basePath + '/media/optbrew/report-fix1-tall.webp'} />{createElement('img', { ...node.attributes })}</picture>",
+    "      return <picture key={key}><source media=\"(max-width: 640px)\" srcSet={basePath + '/media/optbrew/report-fix-tall.webp'} />{createElement('img', { ...node.attributes })}</picture>",
     "    }",
     `    ${MARK}:end`,
     renderAnchor,

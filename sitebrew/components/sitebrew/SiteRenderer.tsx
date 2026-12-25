@@ -41,7 +41,7 @@ export default function SiteRenderer({ document, basePath }: { document: Documen
     }
     if (section === 'hero' && node.tag === 'img') return <HeroTerminal key={key} />
     if (section === 'report' && node.tag === 'img') {
-      return <picture key={key}><source media="(max-width: 640px)" srcSet={basePath + '/media/optbrew/report-fix1-tall.webp'} />{createElement('img', { ...node.attributes })}</picture>
+      return <picture key={key}><source media="(max-width: 640px)" srcSet={basePath + '/media/optbrew/report-fix-tall.webp'} />{createElement('img', { ...node.attributes })}</picture>
     }
     // optbrew-overrides:end
     const props = { ...node.attributes, key }
