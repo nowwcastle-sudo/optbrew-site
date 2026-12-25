@@ -1,6 +1,6 @@
 // optbrew-overrides: 첫 화면 오른쪽 칸. youthdc.com 실제 검사 터미널 출력을 글자 그대로 보여 준다.
 // make-hero-terminal.mjs가 만든 파일이다. 직접 고치지 말고 term.txt로 다시 만든다.
-// 출처: 2026년 12월 25일 main c4c5bce(1.3.0) `optbrew https://youthdc.com --ai claude`.
+// 출처: 2026년 12월 25일 main fc120c7(1.3.0) `optbrew https://youthdc.com --ai claude`.
 const lines: Array<{ text: string; tone?: string }> = [
   {
     "text": "$ optbrew https://youthdc.com --ai claude",
