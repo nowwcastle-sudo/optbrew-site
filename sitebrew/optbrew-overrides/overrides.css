@@ -1,0 +1,47 @@
+/* 원래 B 제목 글꼴(Black Han Sans)은 굵기가 400 하나뿐이다. 가짜 굵게를 막는다. */
+.sb-body :lang(ko) { --sb-weight-display-ko: 400; }
+.sb-body :is(h1, h2), .sb-brand, .sb-quote-card blockquote { font-weight: 400; font-synthesis: none; }
+/* 큰 제목은 영문·물음표까지 Black Han Sans로 (Archivo 400이 얇게 섞이지 않게) */
+.sb-body :is(h1, h2) { font-family: 'Black Han Sans', 'Arial Black', 'Pretendard Variable', 'Noto Sans KR', sans-serif; }
+/* 카드의 작은 제목은 Gothic A1 진짜 800 */
+.sb-body h3 { font-family: var(--sb-font-body); font-weight: 800; font-synthesis: none; letter-spacing: -.01em; }
+/* 첫 화면 큰 제목 줄 간격 */
+.sb-body h1 { line-height: 1.16; letter-spacing: -.03em; }
+/* 카드 본문 16px */
+.sb-card p, .sb-card-copy p, .sb-metric-card p, .sb-faq-split p, .sb-section-head p { font-size: 1rem; line-height: 1.7; }
+/* Google 안내 카드 5개: 넓은 화면은 윗줄 3칸·아랫줄 2칸을 같은 폭으로 채운다, 중간 폭은 2칸 + 마지막 한 줄 전체 */
+@media (min-width: 1100px) {
+  .sb-section[data-sb-section="google"] .sb-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sb-section[data-sb-section="google"] .sb-grid > * { grid-column: span 2; }
+  .sb-section[data-sb-section="google"] .sb-grid > :nth-child(n+4) { grid-column: span 3; }
+}
+@media (min-width: 640px) and (max-width: 1099.98px) {
+  .sb-section[data-sb-section="google"] .sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-section[data-sb-section="google"] .sb-grid > :last-child { grid-column: 1 / -1; }
+}
+/* 첫 화면 명령 칸 */
+.ob-hero-command {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+  padding: .7rem .75rem .7rem 1rem; border: 2px solid var(--sb-fg);
+  background: var(--sb-card); color: var(--sb-card-fg);
+  box-shadow: var(--sb-shadow, .3rem .3rem 0 var(--sb-fg));
+}
+.ob-hero-command-text { flex: 1 1 14rem; min-width: 0; font: 600 1rem/1.5 var(--sb-font-mono); overflow-wrap: anywhere; user-select: all; }
+.ob-hero-command-copy { min-height: 2.75rem; padding-inline: 1.1rem; cursor: pointer; }
+.ob-hero-body { display: grid; gap: .85rem; }
+/* 첫 화면 보고서 사진을 크게 */
+.sb-hero[data-sb-topology="hero/twin-panels"] .sb-visual-panel { padding: clamp(1rem, 2.2vw, 1.75rem); align-content: center; }
+.sb-hero[data-sb-topology="hero/twin-panels"] .sb-visual-panel .sb-media-frame { padding: .4rem; }
+.sb-hero[data-sb-topology="hero/twin-panels"] .sb-visual-panel .sb-media-frame img { max-height: none; }
+@media (max-width: 480px) {
+  .ob-hero-command-text { flex-basis: 100%; font-size: .875rem; }
+}
+/* 명령·옵션이 줄 끝에서 갈라지지 않게 */
+.ob-nowrap { white-space: nowrap; overflow-wrap: normal; word-break: keep-all; }
+@media (max-width: 480px) {
+  .ob-hero-command-copy { flex-basis: 100%; }
+}
+/* 휴대폰 보고서 사진(한 항목 자른 것) 크게 */
+@media (max-width: 640px) {
+  .sb-section[data-sb-section="report"] .sb-media-frame, .sb-hero .sb-visual-panel .sb-media-frame { padding: .5rem; }
+}

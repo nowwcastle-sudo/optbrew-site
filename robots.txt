@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://optbrew.abrdns.com/sitemap.xml
