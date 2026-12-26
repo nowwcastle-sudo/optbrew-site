@@ -15,7 +15,9 @@ export default function HeroCommand({ command }: { command: string }) {
   }
   return (
     <div className="ob-hero-command" data-ob-hero-command="">
-      <code className="ob-hero-command-text">{command}</code>
+      <code className="ob-hero-command-text">
+        {command.split(/(--ai \w+)/).map((part, i) => i % 2 ? <span key={i} className="ob-nowrap">{part}</span> : part)}
+      </code>
       <button type="button" className="sb-cta ob-hero-command-copy" onClick={copy} aria-label="검사 명령 복사">
         {copied ? '복사됨' : '복사'}
       </button>

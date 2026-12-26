@@ -4,7 +4,7 @@ import type { ComponentType, ReactNode } from "react"
 import Module0 from "@/components/custom/start-commands"
 
 const customModules: Record<string, ComponentType> = {
-  "l2-4258a522-5325-45c7-af75-b142817471b8": Module0,
+  "l2-0849b789-5b7b-45c2-a545-8dd4930f0d6b": Module0,
 }
 
 export default function CustomModule({ id, children }: { id: string; children: ReactNode }) {

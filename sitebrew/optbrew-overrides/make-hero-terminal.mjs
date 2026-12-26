@@ -12,7 +12,7 @@ while (e < all.length && all[e].startsWith('  ')) e++
 if (!first || s < 0) { console.error('term.txt에 「점검 결과:」 또는 「먼저 볼 문제:」 줄이 없습니다'); process.exit(1) }
 const tone = l => /^ +\d+\. \[(매우 급함|급함)\]/.test(l) ? "p1" : /^ +\d+\. \[보통\]/.test(l) ? "p2" : /점에서 .*점이 됩니다/.test(l) ? 'score' : undefined
 const lines = [
-  { text: '$ optbrew https://youthdc.com --ai claude', tone: 'cmd' },
+  { text: '$ npx optbrew https://youthdc.com --ai auto', tone: 'cmd' },
   { text: first, tone: 'first' },
   { text: '… (가운데 줄 생략)', tone: 'note' },
   ...all.slice(s, e).map(t => ({ text: t, tone: tone(t) })),
@@ -20,12 +20,12 @@ const lines = [
 ]
 const out = `// optbrew-overrides: 첫 화면 오른쪽 칸. youthdc.com 실제 검사 터미널 출력을 글자 그대로 보여 준다.
 // make-hero-terminal.mjs가 만든 파일이다. 직접 고치지 말고 term.txt로 다시 만든다.
-// 출처: ${day} main ${commit}(1.3.0) \`optbrew https://youthdc.com --ai claude\`.
+// 출처: ${day} 게시 파일 ${commit}(1.3.0) \`npx optbrew https://youthdc.com --ai auto\`.
 const lines: Array<{ text: string; tone?: string }> = ${JSON.stringify(lines, null, 2)}
 
 export default function HeroTerminal() {
   return (
-    <figure className="ob-term" aria-label="youthdc.com 실제 검사 터미널 출력: 첫 줄 요약, 먼저 볼 문제 3개, 고친 뒤 점수">
+    <figure className="ob-term" aria-label="youthdc.com 실제 검사 터미널 출력: 첫 줄 요약, 먼저 볼 문제 2개, 고친 뒤 점수">
       <div className="ob-term-bar" aria-hidden="true"><span /><span /><span /><b>터미널 · 실제 출력</b></div>
       <pre className="ob-term-body">
         {lines.map((l, i) => <span key={i} className={'ob-term-line' + (l.tone ? ' ob-term-' + l.tone : '')}>{l.text}{'\\n'}</span>)}

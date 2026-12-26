@@ -64,7 +64,7 @@ if (!r.includes(MARK)) {
   r = r.replace(stringAnchor, [
     `    ${MARK}: 명령과 옵션(--ai claude 같은)이 줄 끝에서 갈라지지 않게 묶는다`,
     "    if (typeof node === 'string') {",
-    "      const parts = node.split(/(npx optbrew(?: [a-z]+)?|optbrew [a-z]+|\\$optbrew|--[a-z][a-z-]*(?: (?:claude|codex|en|ko))?)/g)",
+    "      const parts = node.split(/(npx optbrew(?: [a-z]+)?|optbrew [a-z]+|\\$optbrew|--[a-z][a-z-]*(?: (?:auto|claude|codex|en|ko))?)/g)",
     "      if (parts.length === 1) return node",
     "      return <span key={key}>{parts.map((part, i) => i % 2 ? <span key={i} className=\"ob-nowrap\">{part}</span> : part)}</span>",
     "    }",

@@ -8,10 +8,10 @@ type Command = { title: string; command: string; notes: string[] }
 const commands: Command[] = [
   {
     title: '터미널에서 바로 검사',
-    command: 'npx optbrew https://내-홈페이지-주소',
+    command: 'npx optbrew https://내-홈페이지-주소 --ai auto',
     notes: [
       '주소 자리에 내 홈페이지 주소를 넣습니다.',
-      '내용 검토까지 하려면 끝에 --ai claude 또는 --ai codex를 붙입니다.',
+      '--ai auto는 글 내용까지 AI로 검토합니다. 로그인한 claude·codex 명령이나 ANTHROPIC_API_KEY가 없으면 --ai auto를 빼고 실행합니다.',
       'AI 인용 확인은 npx optbrew cite 주소, PDF 보고서는 끝에 --pdf를 붙입니다.',
     ],
   },
@@ -23,7 +23,7 @@ const commands: Command[] = [
 ]
 
 // 명령과 옵션(--ai claude 같은)이 줄 끝에서 갈라지지 않게 묶는다
-const token = /(npx optbrew(?: [a-z]+)?|optbrew [a-z]+|\$optbrew|--[a-z][a-z-]*(?: (?:claude|codex|en|ko))?)/g
+const token = /(npx optbrew(?: [a-z]+)?|optbrew [a-z]+|\$optbrew|--[a-z][a-z-]*(?: (?:auto|claude|codex|en|ko))?)/g
 function Keep({ text }: { text: string }) {
   return (
     <>
