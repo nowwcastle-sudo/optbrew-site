@@ -1,0 +1,481 @@
+[
+  {
+    "candidateId": "b",
+    "locale": "ko",
+    "brandName": "Optbrew",
+    "recipeId": "r14-concrete",
+    "layoutSkeleton": "bento",
+    "axes": {
+      "button": "B1",
+      "display": "D2",
+      "header": "H3",
+      "input": "I3",
+      "radius": "R0",
+      "shadow": "S2",
+      "surface": "C2",
+      "table": "T3",
+      "texture": "X2"
+    },
+    "heroTopology": "hero/twin-panels",
+    "mode": "light",
+    "designMeta": {
+      "recipeName": "콘크리트 두 모드",
+      "mood": [
+        "거침",
+        "직설",
+        "대비"
+      ],
+      "colorLogic": "K4",
+      "motion": "M2"
+    },
+    "page": {
+      "id": "home",
+      "route": "/",
+      "title": "소개",
+      "sectionIds": [
+        "hero",
+        "run",
+        "report",
+        "how",
+        "checks",
+        "diff",
+        "google",
+        "english"
+      ]
+    },
+    "header": {
+      "id": "header",
+      "componentId": "header",
+      "kind": "block",
+      "props": {
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      "facts": {},
+      "assets": []
+    },
+    "footer": {
+      "id": "footer",
+      "componentId": "footer",
+      "kind": "block",
+      "props": {
+        "body": "Optbrew · 오픈소스, MIT 라이선스 · 코드와 문의: github.com/nowwcastle-sudo/optbrew",
+        "ctaLabel": "개인정보처리방침",
+        "ctaHref": "https://optbrew.abrdns.com/privacy.html",
+        "secondaryCtaLabel": "이용약관",
+        "secondaryCtaHref": "https://optbrew.abrdns.com/terms.html"
+      },
+      "facts": {},
+      "assets": []
+    },
+    "sections": [
+      {
+        "id": "hero",
+        "componentId": "hero",
+        "kind": "block",
+        "props": {
+          "eyebrow": "홈페이지 점검 도구 · 무료 · 오픈소스(MIT) · 가입 없음",
+          "headline": "손님이 검색하고 AI에게 물을 때, 우리 홈페이지가 보이나요?",
+          "subheadline": "Optbrew는 홈페이지 점검 도구입니다. 주소 하나만 넣으면 홈페이지를 직접 읽고, Google·네이버 검색과 AI 답변에서 막히는 곳을 찾아 고칠 순서대로 알려 줍니다.",
+          "body": "이 명령을 Node.js가 있는 컴퓨터의 터미널에 붙여 넣으면 됩니다. 끝의 --ai auto는 글 내용까지 AI로 검토합니다. 로그인한 claude·codex 명령이나 ANTHROPIC_API_KEY가 필요하니 없으면 빼고 실행하세요. 이때 읽은 페이지의 글이 그 AI 서비스로 전송됩니다. Google 연결은 선택입니다. 연결하면 Search Console·Analytics를 읽기 전용으로 가져와 보고서에 보여 줍니다. 쓰는 이유와 방법은 이 페이지 아래 「Google 데이터를 쓰는 이유와 방법」에 있습니다.",
+          "ctaLabel": "시작하기",
+          "ctaHref": "/start",
+          "secondaryCtaLabel": "개인정보처리방침",
+          "secondaryCtaHref": "https://optbrew.abrdns.com/privacy.html"
+        },
+        "facts": {
+          "quickCommand": "npx optbrew https://내-홈페이지-주소 --ai auto"
+        },
+        "assets": [
+          {
+            "id": "report-top",
+            "slotType": "real-required",
+            "source": "user-file",
+            "path": "sitebrew-media/3d22ec9f16a8dcdda8619417884c33911c84dea0751bdafd9b3135f120db5456.webp",
+            "previewOnly": false,
+            "mimeType": "image/webp",
+            "alt": "youthdc.com 점검 보고서의 문제 1(보통) 첫 화면 큰 사진 늦게 뜸: 고칠 방법, 영향 페이지 1쪽(/stories), 검증 명령이 보입니다."
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "componentId": "stats/metric-strip",
+        "kind": "block",
+        "props": {
+          "eyebrow": "실제 실행 결과",
+          "headline": "youthdc.com을 실제로 검사했습니다",
+          "subheadline": "꾸민 숫자가 아닙니다. 2026년 12월 26일 npm에 올라간 1.3.0으로 youthdc.com을 검사한 터미널 출력의 숫자입니다(명령: npx optbrew https://youthdc.com --ai auto). 검사 대상은 Optbrew를 만든 사람이 운영하는 기관의 홈페이지입니다.",
+          "metrics": [
+            {
+              "value": "50쪽",
+              "label": "확인한 페이지"
+            },
+            {
+              "value": "99.9/100",
+              "label": "기술 점수",
+              "note": "먼저 볼 2개를 고치면 100점"
+            },
+            {
+              "value": "0개",
+              "label": "[급함] 손님이 바로 겪는 문제",
+              "note": "터미널 첫 줄: 급한 문제 없음"
+            },
+            {
+              "value": "2개",
+              "label": "[보통] 시간 날 때 고칠 문제"
+            },
+            {
+              "value": "1곳",
+              "label": "AI가 찾은 다듬으면 좋은 곳",
+              "note": "문제 목록·점수와 따로, 문장과 이유를 fixes.md에 적습니다"
+            },
+            {
+              "value": "2분 13초",
+              "label": "걸린 시간",
+              "note": "AI 내용 검토 1분 18초 포함"
+            }
+          ]
+        },
+        "facts": {},
+        "assets": []
+      },
+      {
+        "id": "report",
+        "componentId": "features/cards",
+        "kind": "block",
+        "props": {
+          "eyebrow": "검사가 끝나면",
+          "headline": "점수보다 「무엇을 먼저 고칠지」가 먼저 나옵니다",
+          "subheadline": "문제마다 영향받는 페이지, 고칠 곳, 고친 뒤 다시 확인하는 명령이 붙습니다. 아래 화면은 같은 검사로 만들어진 report.html입니다.",
+          "items": [
+            {
+              "title": "사람이 읽고 판단할 내용까지 봅니다",
+              "body": "지난 공지에 남은 날짜, 근거 없는 주장, 손님 질문에 답이 있는지 같은 내용은 이미 쓰고 있는 Claude Code·Codex로 검토합니다. 이 검사에서는 다듬으면 좋은 곳 1곳을 찾아, AI가 찾은 문장과 이유를 함께 적었습니다.",
+              "meta": "1.3.0 기능"
+            },
+            {
+              "title": "고칠 곳을 업체에 그대로 보냅니다",
+              "body": "함께 생기는 fixes.md에는 고칠 페이지와 확인 명령이 들어 있습니다. 직접 고치기 어려우면 홈페이지를 만든 업체에 이 파일만 보내면 됩니다."
+            },
+            {
+              "title": "일부러 뺀 페이지는 문제 삼지 않습니다",
+              "body": "검색에서 일부러 뺀 것으로 보이는 10쪽은 검사에서 제외하고 따로 알려 줬습니다."
+            },
+            {
+              "title": "AI가 대신 인용한 페이지에 있고 우리에게 없는 내용을 찾습니다",
+              "body": "optbrew cite는 손님이 물을 만한 질문을 AI에 묻고 우리 사이트가 인용되는지 봅니다. 인용되지 않은 질문은 AI가 대신 인용한 페이지 하나와 우리 사이트 최대 10쪽을 optbrew가 직접 열어(robots.txt 준수) 비교합니다. 그 페이지에는 있고 우리 쪽에는 없는 내용을, 그 페이지에 실제로 있는 근거 문장과 함께 cite.md에 적습니다. 근거 문장이 그 페이지에 없거나 우리 쪽에도 있으면 빼고 보여 줍니다.",
+              "meta": "1.3.0 기능"
+            }
+          ]
+        },
+        "facts": {},
+        "topologyId": "features/spec-ledger",
+        "topologyOverride": "features/spec-ledger",
+        "assets": [
+          {
+            "id": "report-fixes",
+            "slotType": "real-required",
+            "source": "user-file",
+            "path": "sitebrew-media/3d22ec9f16a8dcdda8619417884c33911c84dea0751bdafd9b3135f120db5456.webp",
+            "previewOnly": false,
+            "mimeType": "image/webp",
+            "alt": "youthdc.com 점검 보고서의 문제 1(보통) 첫 화면 큰 사진 늦게 뜸: 고칠 방법, 영향 페이지 1쪽(/stories), 고친 뒤 확인하는 검증 명령이 보입니다."
+          }
+        ]
+      },
+      {
+        "id": "how",
+        "componentId": "features/steps",
+        "kind": "block",
+        "props": {
+          "headline": "검사하고, 고치고, 나아졌는지 확인합니다",
+          "items": [
+            {
+              "title": "검사",
+              "body": "주소를 넣으면 페이지를 최대 50쪽까지 모아 실제 브라우저로 열어 봅니다. 대개 1분 안팎이고, AI 내용 검토를 켜면 더 걸립니다."
+            },
+            {
+              "title": "고칠 곳 받기",
+              "body": "급한 것부터 순서대로 나옵니다. 먼저 볼 문제를 고치면 이 검사의 기술 점수가 몇 점이 되는지도 같은 계산식으로 알려 줍니다(검색 순위나 AI 인용을 약속하는 값은 아닙니다). 아임웹·카페24·고도몰·메이크샵·식스샵·Wix·WordPress·Shopify로 만든 사이트는 그 관리자 메뉴 경로로 안내합니다.",
+              "meta": "고친 뒤 점수·제작 도구별 안내는 1.3.0 기능"
+            },
+            {
+              "title": "고친 뒤 비교",
+              "body": "다시 검사한 뒤 optbrew compare를 실행하면 고쳐진 것, 새로 생긴 것, 남은 것이 한 화면에 나옵니다."
+            }
+          ]
+        },
+        "facts": {},
+        "assets": []
+      },
+      {
+        "id": "checks",
+        "componentId": "features/grid",
+        "kind": "block",
+        "props": {
+          "headline": "손님이 홈페이지에 닿는 길을 모두 봅니다",
+          "items": [
+            {
+              "title": "Google·네이버 검색",
+              "body": "검색에서 막힌 페이지, 제목·설명, 사이트맵, 네이버 봇(Yeti)과 공유 미리보기를 확인합니다. 홈페이지가 블로그·인스타그램·카카오톡 채널로 링크하는데 네이버가 읽는 연관 채널 표시(sameAs)가 없으면 넣을 채널 주소를 알려 줍니다.",
+              "meta": "연관 채널 검사는 1.3.0 기능"
+            },
+            {
+              "title": "AI 답변 인용",
+              "body": "손님이 물을 만한 질문을 AI에 묻고 답변이 우리 사이트를 출처로 드는지 봅니다. 새 키 없이, 이미 로그인한 Claude Code·Codex·Antigravity 명령을 씁니다.",
+              "meta": "1.3.0 기능"
+            },
+            {
+              "title": "내용 검토",
+              "body": "--ai auto를 붙이면 지난 날짜, 사실과 다른 내용, 손님 질문에 답이 없는 페이지를 찾습니다. 판정마다 페이지 원문의 인용을 확인합니다.",
+              "meta": "1.3.0 기능"
+            },
+            {
+              "title": "속도와 휴대폰 화면",
+              "body": "첫 화면이 뜨는 시간, 화면 밀림, 휴대폰 화면 설정, 첫 이미지 지연 로딩, https와 섞인 http를 확인합니다."
+            }
+          ]
+        },
+        "facts": {},
+        "assets": []
+      },
+      {
+        "id": "diff",
+        "componentId": "content/compare",
+        "kind": "block",
+        "props": {
+          "headline": "한국 홈페이지에 맞춰 판단합니다",
+          "subheadline": "영어 사이트용 기준을 한국어 페이지에 그대로 적용하지 않습니다.",
+          "items": [
+            {
+              "title": "한국어 기준",
+              "body": "영어 제목 길이 같은 기준을 한국어 페이지에 쓰지 않습니다."
+            },
+            {
+              "title": "네이버까지",
+              "body": "네이버 봇 허용, 공유 미리보기, 연관 채널 표시를 봅니다. 네이버 AI 브리핑은 직접 저장한 결과 페이지에서 출처를 읽습니다."
+            },
+            {
+              "title": "관리자 메뉴로 안내",
+              "body": "국내 제작 도구로 만든 사이트는 코드 대신 그 도구의 메뉴 경로로 고칠 곳을 알려 줍니다."
+            },
+            {
+              "title": "새 키 없이",
+              "body": "AI 인용과 내용 검토에 유료 API 키가 필요 없습니다. 이미 쓰는 AI 도구의 로그인을 씁니다."
+            }
+          ]
+        },
+        "facts": {},
+        "assets": []
+      },
+      {
+        "id": "google",
+        "componentId": "features/google-data",
+        "kind": "block",
+        "props": {
+          "eyebrow": "Google 데이터 사용 안내",
+          "headline": "Google 데이터를 쓰는 이유와 방법",
+          "subheadline": "Google 연결은 선택 사항입니다. 홈페이지 검사와 파일 가져오기에는 Google 로그인이 필요 없습니다. 연결하면 Search Console의 검색 클릭·노출과 Google Analytics의 홈페이지 성과를 읽기 전용으로 가져와 보고서에 함께 보여 줍니다. Analytics에서는 선택한 웹 스트림·호스트에서 조회수가 많은 페이지 경로 20개의 조회수도 보여 줍니다(주소의 ? 뒷부분은 빼고 내 보고서에만 남깁니다). 웹 스트림이 폴더 주소(예: /shop/)에 설정된 사이트는 그 주소를 그대로 입력하면 그 한 쪽만 정확히 집계하고(하위 페이지 제외), 이때는 20개 목록을 따로 보여 주지 않습니다. 공개 Google 연결은 Google 확인을 기다리고 있습니다. 지금은 승인된 테스트 사용자만 연결할 수 있습니다.",
+          "items": [
+            {
+              "title": "요청하는 권한",
+              "body": "Search Console 읽기(webmasters.readonly) 또는 Analytics 읽기(analytics.readonly) 하나만 요청합니다. Google 데이터를 바꾸는 기능은 없습니다."
+            },
+            {
+              "title": "사용자가 고르는 것",
+              "body": "계정, 사이트 속성, 조회 기간을 사용자가 직접 승인합니다. 여러 사이트가 섞인 속성의 합계를 한 사이트의 성과로 표시하지 않습니다."
+            },
+            {
+              "title": "저장하는 곳",
+              "body": "접근 토큰은 요청 한 번 동안 메모리에만 둡니다. 갱신 토큰과 비밀번호는 저장하지 않습니다. 결과는 사용자가 고른 내 컴퓨터 폴더에만 저장되며, 운영자 서버로 보내지 않습니다."
+            },
+            {
+              "title": "쓰지 않는 곳",
+              "body": "판매, 광고, 일반 AI 모델 학습, 별개 제3자 업무에 쓰지 않습니다. Google API Services User Data Policy의 제한적 사용 요건을 따릅니다."
+            },
+            {
+              "title": "철회",
+              "body": "Google 계정의 연결된 앱(myaccount.google.com/permissions)에서 언제든 접근을 끊을 수 있습니다.",
+              "href": "https://myaccount.google.com/permissions",
+              "linkLabel": "연결된 앱 열기"
+            }
+          ],
+          "ctaLabel": "개인정보처리방침",
+          "ctaHref": "https://optbrew.abrdns.com/privacy.html",
+          "secondaryCtaLabel": "이용약관",
+          "secondaryCtaHref": "https://optbrew.abrdns.com/terms.html"
+        },
+        "facts": {},
+        "assets": []
+      },
+      {
+        "id": "english",
+        "componentId": "content/english",
+        "kind": "block",
+        "props": {
+          "headline": "Optbrew in English",
+          "subheadline": "Optbrew is a free, open-source website audit tool that runs on your own computer. Give it one address and it reads the site the way search engines and AI answer engines do, then lists what to fix first: search visibility on Google and Naver, whether AI answers cite the site, content freshness, speed and mobile setup. Run npx optbrew followed by your site's address and --lang en; no account is needed.",
+          "body": "The optional Google connection requests only read-only Search Console or Analytics access for the property and period you approve, including page views for the 20 most viewed page paths in Analytics. When the GA4 web stream is set up on a directory (for example /shop/), entering that exact address reports only that page, without its subpages, and the top-20 list is left out. Tokens are held in memory for one request, results stay on your device, and Google user data is used under the Google API Services User Data Policy, including the Limited Use requirements. Public authorization is pending; only approved test users can connect now.",
+          "ctaLabel": "Privacy Policy",
+          "ctaHref": "https://optbrew.abrdns.com/privacy.html",
+          "secondaryCtaLabel": "Terms of Service",
+          "secondaryCtaHref": "https://optbrew.abrdns.com/terms.html"
+        },
+        "facts": {},
+        "assets": []
+      }
+    ],
+    "navLinks": [
+      {
+        "route": "/",
+        "label": "소개",
+        "active": true
+      },
+      {
+        "route": "/start",
+        "label": "시작하기",
+        "active": false
+      }
+    ],
+    "contactLink": null,
+    "footerContactLink": null,
+    "submitForm": null,
+    "labels": {
+      "nav": "주 메뉴"
+    }
+  },
+  {
+    "candidateId": "b",
+    "locale": "ko",
+    "brandName": "Optbrew",
+    "recipeId": "r14-concrete",
+    "layoutSkeleton": "bento",
+    "axes": {
+      "button": "B1",
+      "display": "D2",
+      "header": "H3",
+      "input": "I3",
+      "radius": "R0",
+      "shadow": "S2",
+      "surface": "C2",
+      "table": "T3",
+      "texture": "X2"
+    },
+    "heroTopology": "hero/twin-panels",
+    "mode": "light",
+    "designMeta": {
+      "recipeName": "콘크리트 두 모드",
+      "mood": [
+        "거침",
+        "직설",
+        "대비"
+      ],
+      "colorLogic": "K4",
+      "motion": "M2"
+    },
+    "page": {
+      "id": "start",
+      "route": "/start",
+      "title": "시작하기",
+      "sectionIds": [
+        "start",
+        "limits"
+      ]
+    },
+    "header": {
+      "id": "header",
+      "componentId": "header",
+      "kind": "block",
+      "props": {
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      "facts": {},
+      "assets": []
+    },
+    "footer": {
+      "id": "footer",
+      "componentId": "footer",
+      "kind": "block",
+      "props": {
+        "body": "Optbrew · 오픈소스, MIT 라이선스 · 코드와 문의: github.com/nowwcastle-sudo/optbrew",
+        "ctaLabel": "개인정보처리방침",
+        "ctaHref": "https://optbrew.abrdns.com/privacy.html",
+        "secondaryCtaLabel": "이용약관",
+        "secondaryCtaHref": "https://optbrew.abrdns.com/terms.html"
+      },
+      "facts": {},
+      "assets": []
+    },
+    "sections": [
+      {
+        "id": "start",
+        "componentId": "l2-0849b789-5b7b-45c2-a545-8dd4930f0d6b",
+        "kind": "l2-custom",
+        "props": {
+          "eyebrow": "1.3.0 기준 안내",
+          "headline": "시작하기",
+          "subheadline": "터미널 하나와 Node.js 22.4 이상이 있으면 됩니다. Node.js가 없다면 nodejs.org에서 LTS 버전을 먼저 설치하세요.",
+          "items": [],
+          "ctaLabel": "GitHub 저장소",
+          "ctaHref": "https://github.com/nowwcastle-sudo/optbrew",
+          "secondaryCtaLabel": "Node.js 받기",
+          "secondaryCtaHref": "https://nodejs.org/ko"
+        },
+        "facts": {},
+        "assets": []
+      },
+      {
+        "id": "limits",
+        "componentId": "faq/list",
+        "kind": "block",
+        "props": {
+          "headline": "Optbrew가 하지 않는 일",
+          "faqs": [
+            {
+              "question": "검색 순위나 매출 증가를 약속하나요?",
+              "answer": "아니요. 검색 순위, AI 인용, 문의나 매출 증가를 약속하지 않습니다. 점수는 확인한 범위의 상태입니다."
+            },
+            {
+              "question": "홈페이지를 대신 고치나요?",
+              "answer": "아니요. 저장소가 있으면 승인한 범위만 초안으로 준비합니다."
+            },
+            {
+              "question": "네이버 검색 결과를 자동으로 모으나요?",
+              "answer": "아니요. 네이버가 금지하기 때문입니다. ChatGPT 웹 화면과 Google AI 개요의 답변도 직접 확인하지 않습니다."
+            },
+            {
+              "question": "로그인·봇 확인 화면은 어떻게 하나요?",
+              "answer": "우회하지 않습니다. 막히면 막혔다고 알립니다."
+            },
+            {
+              "question": "검사 결과는 어디로 가나요?",
+              "answer": "보고서는 내 컴퓨터에만 남습니다. --ai를 붙이면 읽은 페이지의 글이 그 AI 서비스로 전송되고, 내 계정의 사용량을 씁니다."
+            }
+          ]
+        },
+        "facts": {},
+        "assets": []
+      }
+    ],
+    "navLinks": [
+      {
+        "route": "/",
+        "label": "소개",
+        "active": false
+      },
+      {
+        "route": "/start",
+        "label": "시작하기",
+        "active": true
+      }
+    ],
+    "contactLink": null,
+    "footerContactLink": null,
+    "submitForm": null,
+    "labels": {
+      "nav": "주 메뉴"
+    }
+  }
+]
